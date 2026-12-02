@@ -1026,7 +1026,7 @@ fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: colu
   <header class="top">
     <div>
       <h1>家事メモ</h1>
-      <p class="sub" id="sub">教えてもらった洗濯・料理・掃除のコツ</p>
+      <p class="sub" id="sub">かれんさんに教わった家事のコツ</p>
     </div>
     <div class="top-side">
       <button type="button" class="icon-btn" id="open-set" aria-label="設定とバックアップ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span class="icon-label" aria-hidden="true">設定</span></button>
@@ -1604,7 +1604,7 @@ import { firebaseConfig } from "./config.js";
   function renderHeader() {
     var tips = S.view === "tips", shop = S.view === "shop";
     var left = shopLeft();
-    $("sub").textContent = tips ? "教えてもらった洗濯・料理・掃除のコツ" : shop ? "買うもののリスト" : "2人分で作れる、かんたんレシピと献立";
+    $("sub").textContent = tips ? "かれんさんに教わった家事のコツ" : shop ? "買うもののリスト" : "量を変えて作れる、かんたんレシピと献立";
     $("count").innerHTML = tips
       ? (S.notes.length ? "<b>" + S.notes.length + "</b>枚" : "")
       : shop ? (left ? "<b>" + left + "</b>品" : "")

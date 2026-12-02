@@ -1,6 +1,6 @@
 // 画面のファイルを端末に控えておき、電波が弱いときも開けるようにする。
 // 記録の読み書き（Firebase の通信）には手を出さない。
-const CACHE = "kaji-memo-v7";
+const CACHE = "kaji-memo-v8";
 const PREFIX = "kaji-memo-"; // 同じ github.io の家計簿・暮らしの工夫の控えは消さない
 const FONT_CACHE = "ud-font-v1";
 const WAIT_MS = 3000; // ネットの返事をこれ以上待たずに、控えで開く
