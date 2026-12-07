@@ -1186,6 +1186,41 @@ body { background: #000; color: #F2F2F2; }
 .login-card .o-logo svg { height: 40px; }
 .toast { z-index: 20; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 .o-hint { margin: 4px 0 0; font-size: 14px; color: #B3B3B3; }
+
+/* ============ OUCHI v12：写真を横長のまま見せる（レシピの写真はほとんど横長 1200×630） ============ */
+/* 今日の献立：写真は上に横長で、文字とボタンはその下 */
+.o-hero { height: auto; background: #141414; }
+.o-hpic { position: relative; display: block; aspect-ratio: 16 / 9; }
+.o-hero .o-hin { position: static; padding: 14px 18px 18px; background: none; }
+.o-hero .o-htitle { font-size: 26px; text-shadow: none; }
+.o-ph.hero .o-plate, .o-ph.hero .o-food { top: 50%; }
+@media (min-width: 720px) {
+  .o-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); align-items: center; }
+  .o-hero .o-hin { padding: 18px 22px; }
+  .o-hero .o-hbtns { flex-direction: column; }
+  .o-hero .o-btn { flex: none; white-space: nowrap; }
+}
+/* 横に流れる列のカード：横長の写真＋下に料理名 */
+.o-wide { width: 236px; align-self: flex-start; }
+.o-mcard { align-self: flex-start; }
+.o-gcell { align-self: start; }
+.o-wimg { height: auto; aspect-ratio: 16 / 9; }
+.o-wt { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-overflow: clip; }
+/* 献立のカード：大きい写真が横長に近くなる形 */
+.o-mcard { width: 300px; }
+.o-collage { height: auto; aspect-ratio: 2.3 / 1; }
+.o-mlist .o-collage { height: auto; }
+/* さがすの一覧：スマホは2列の横長、広い画面は入るだけ */
+.o-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
+.o-gimg { aspect-ratio: 16 / 9; }
+@media (min-width: 720px) { .o-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+/* レシピ・献立を開いた画面の写真 */
+.o-dhero { height: auto; aspect-ratio: 16 / 9; max-height: 60vh; }
+.o-mhero { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+.o-mhero .o-ph { aspect-ratio: 16 / 9; }
+.o-mhero .o-ph:first-child { grid-row: auto; grid-column: 1 / -1; }
+.o-mhero.one .o-ph:first-child { grid-column: auto; }
+.o-mhero { max-height: none; }
 </style>
 </head>
 <body>
@@ -1817,12 +1852,7 @@ import { firebaseConfig } from "./config.js";
   function todayLabel() { var d = new Date(); return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + "日月火水木金土".charAt(d.getDay()) + "）"; }
 
   /* ---------- カード ---------- */
-  function posterHTML(r) {
-    var m = minsLabel(r);
-    return '<button type="button" class="o-poster" data-open="' + esc(r.id) + '" aria-label="' + esc(r.title + (r.minutes ? "、" + r.minutes : "")) + '">' +
-      photoHTML(r) + (m ? '<span class="o-time" aria-hidden="true">' + esc(m) + "</span>" : "") +
-      '<span class="o-pbot" aria-hidden="true"><span class="o-pt">' + esc(shortTitle(r.title)) + "</span></span></button>";
-  }
+  function posterHTML(r) { return wideHTML(r); }
   function wideHTML(r) {
     var m = minsLabel(r);
     return '<button type="button" class="o-wide" data-open="' + esc(r.id) + '"><span class="o-wimg">' + photoHTML(r) +
@@ -1912,7 +1942,7 @@ import { firebaseConfig } from "./config.js";
     var w = writable(), m = todayMenu();
     if (m) {
       var lead = menuRecipes(m)[0] || null;
-      return '<section class="o-hero" aria-label="今日の献立">' + photoHTML(lead, "hero") + '<div class="o-hin">' +
+      return '<section class="o-hero" aria-label="今日の献立"><span class="o-hpic">' + photoHTML(lead, "hero") + '</span><div class="o-hin">' +
         '<p class="o-hlab">今日の献立・' + esc(todayLabel()) + "</p>" +
         '<h2 class="o-htitle">' + esc(m.title) + "</h2>" +
         '<p class="o-hitems">' + menuNames(m).map(esc).join('<span aria-hidden="true">・</span>') + "</p>" +
@@ -1922,7 +1952,7 @@ import { firebaseConfig } from "./config.js";
     }
     var r = S.recipes.slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); })[0];
     if (!r) return "";
-    return '<section class="o-hero" aria-label="おすすめ">' + photoHTML(r, "hero") + '<div class="o-hin">' +
+    return '<section class="o-hero" aria-label="おすすめ"><span class="o-hpic">' + photoHTML(r, "hero") + '</span><div class="o-hin">' +
       '<p class="o-hlab">新しく入ったレシピ</p><h2 class="o-htitle">' + esc(shortTitle(r.title)) + "</h2>" +
       '<p class="o-hitems">' + esc([r.kind, r.servings, r.minutes].filter(Boolean).join("・")) + "</p>" +
       '<div class="o-hbtns"><button type="button" class="o-btn o-b1" data-open="' + esc(r.id) + '">' + IC.play + "作り方を見る</button></div></div></section>";
