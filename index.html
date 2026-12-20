@@ -1221,6 +1221,60 @@ body { background: #000; color: #F2F2F2; }
 .o-mhero .o-ph:first-child { grid-row: auto; grid-column: 1 / -1; }
 .o-mhero.one .o-ph:first-child { grid-column: auto; }
 .o-mhero { max-height: none; }
+
+/* ---------- OUCHI v13：作りながら見る・冷蔵庫・1週間分・よく作る ---------- */
+.cook { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; background: #000; color: #fff; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+.cook[hidden] { display: none; }
+.ck-top { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px 8px; }
+.ck-tt { flex: 1; min-width: 0; }
+.ck-tt h2 { margin: 0; font-size: 18px; line-height: 1.4; color: #fff; overflow-wrap: anywhere; }
+.ck-n { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: #B3B3B3; }
+.ck-close { flex: none; min-height: 44px; min-width: 64px; border: 1px solid #767676; border-radius: 22px; background: none; color: #fff; font-size: 15px; font-weight: 700; padding: 0 14px; }
+.ck-bar { height: 4px; margin: 0 14px; border-radius: 2px; background: #333; overflow: hidden; }
+.ck-bar span { display: block; height: 100%; background: #E50914; transition: width .2s; }
+.ck-main { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 20px 12px; -webkit-overflow-scrolling: touch; }
+.ck-step { margin: 0; font-size: clamp(24px, 6.4vw, 34px); line-height: 1.6; font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+.ck-done h3 { margin: 0 0 12px; font-size: 30px; color: #fff; }
+.ck-done .ck-tips { margin: 0 0 16px; font-size: 18px; line-height: 1.7; color: #E5E5E5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ck-done .o-btn { width: 100%; margin-top: 10px; }
+.ck-made { margin: 10px 0 0; font-size: 16px; font-weight: 700; color: #46D369; }
+.ck-ings { margin: 0 14px 6px; border-top: 1px solid #333; }
+.ck-ings summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 17px; font-weight: 700; color: #fff; cursor: pointer; list-style: none; }
+.ck-ings summary::-webkit-details-marker { display: none; }
+.ck-ings summary::after { content: "開く"; font-size: 15px; color: #B3B3B3; }
+.ck-ings[open] summary::after { content: "とじる"; }
+.ck-ings ul { list-style: none; margin: 0 0 8px; padding: 0; max-height: 34vh; overflow-y: auto; }
+.ck-ings li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #222; font-size: 17px; color: #fff; }
+.ck-ings li b { flex: none; font-variant-numeric: tabular-nums; max-width: 55%; text-align: right; }
+.ck-wake { margin: 0 14px 6px; font-size: 14px; color: #B3B3B3; min-height: 1em; }
+.ck-nav { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 8px 14px 12px; }
+.ck-nav button { min-height: 64px; border-radius: 10px; font-size: 20px; font-weight: 700; border: 0; }
+.ck-prev { background: #2A2A2A; color: #fff; }
+.ck-prev:disabled { color: #A0A0A0; }
+.ck-next { background: #fff; color: #000; }
+.o-made { margin: 6px 0 0; font-size: 15px; color: #B3B3B3; }
+.o-acts button[aria-pressed="true"] svg { color: #F5C518; }
+.o-fbtn { margin: 0 16px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: calc(100% - 32px); text-align: left; }
+.o-fbtn small { font-size: 14px; color: #B3B3B3; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.o-fridge { margin: 0 16px 12px; padding: 14px 14px 10px; border-radius: 10px; background: #141414; }
+.o-fridge h3 { margin: 0; font-size: 18px; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.o-fridge p { margin: 6px 0 10px; font-size: 14px; color: #C8C8C8; }
+.o-fridge .o-chips { padding: 0; flex-wrap: wrap; overflow: visible; }
+.o-fridge .o-chip[aria-pressed="true"] { background: #fff; color: #000; }
+.o-frow { display: flex; gap: 8px; margin-top: 10px; }
+.o-frow input { flex: 1; min-width: 0; min-height: 44px; border: 0; border-radius: 6px; background: #2A2A2A; color: #fff; font-size: 16px; padding: 0 12px; }
+.o-frow input::placeholder { color: #A0A0A0; }
+.o-ftools { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.o-gm { display: block; font-size: 14px; color: #46D369; font-weight: 700; overflow-wrap: anywhere; }
+.o-wkrow { display: flex; margin: 0 16px 10px; }
+.o-wkrow .o-ghost { width: 100%; }
+.wk-list { list-style: none; margin: 0; padding: 0; }
+.wk-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-top: 1px solid var(--line, #333); background: none; color: inherit; font: inherit; font-size: 16px; text-align: left; }
+.wk-item .box { flex: none; width: 26px; height: 26px; border-radius: 6px; border: 2px solid var(--ink-soft, #B3B3B3); display: grid; place-items: center; color: transparent; }
+.wk-item[aria-checked="true"] .box { background: #E50914; border-color: #E50914; color: #fff; }
+.wk-item .sw { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.wk-item .t { flex: 1; min-width: 0; }
+.wk-item small { display: block; font-size: 14px; color: var(--ink-soft, #B3B3B3); }
 </style>
 </head>
 <body>
@@ -1333,6 +1387,10 @@ body { background: #000; color: #F2F2F2; }
 <!-- Recipe detail -->
 <section class="sheet tall" id="rdetail" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div id="rd-body"></div>
+</section>
+
+<section class="cook" id="cook" role="dialog" aria-modal="true" aria-labelledby="ck-title" hidden>
+  <div id="ck-body" style="display:contents"></div>
 </section>
 
 <!-- Menu detail -->
@@ -1520,6 +1578,20 @@ body { background: #000; color: #F2F2F2; }
   </div>
 </section>
 
+<section class="sheet" id="weeksheet" role="dialog" aria-modal="true" aria-labelledby="week-title" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="week-title">1週間分の材料</h2>
+      <button type="button" class="ghost" data-close>やめる</button>
+    </div>
+    <p class="hint">作る献立を選ぶと、材料をまとめて買い物リストに入れられます。はじめは、今日の献立から7日分を選んでいます。同じ材料は1行にまとめます。</p>
+    <ul class="wk-list" id="week-list"></ul>
+    <div class="sheet-actions">
+      <button type="button" class="primary" id="week-go">材料をまとめる</button>
+    </div>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -1587,6 +1659,11 @@ import { firebaseConfig } from "./config.js";
     pick: [],
     openMenus: {},
     sKind: ALL,
+    fav: {},
+    fridge: (function () { try { var v = JSON.parse(localStorage.getItem("ouchi-fridge") || "[]"); return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string" && x.trim(); }).map(function (x) { return x.trim().slice(0, 20); }).slice(0, 12) : []; } catch (e) { return []; } })(),
+    fridgeOpen: false,
+    cook: null,
+    week: {},
     sMain: "",
     sTag: "",
     openMenuId: null,
@@ -1853,6 +1930,43 @@ import { firebaseConfig } from "./config.js";
 
   /* ---------- カード ---------- */
   function posterHTML(r) { return wideHTML(r); }
+  // よく作る（OUCHI v13）：meta/favorites { ids: { レシピのid: { star, made, last } }, updatedAt }
+  function cleanFav(v) {
+    var o = {}, ids = v && v.ids && typeof v.ids === "object" ? v.ids : {};
+    Object.keys(ids).slice(0, 500).forEach(function (k) {
+      var x = ids[k]; if (!x || typeof x !== "object" || !/^[\w.~:@+-]{1,120}$/.test(k)) return;
+      var made = Math.max(0, Math.min(9999, Math.round(Number(x.made) || 0)));
+      var last = typeof x.last === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.last) ? x.last : "";
+      if (x.star === true || made) o[k] = { star: x.star === true, made: made, last: last };
+    });
+    return o;
+  }
+  function favOf(id) { return S.fav[id] || { star: false, made: 0, last: "" }; }
+  function isFav(r) { var f = favOf(r.id); return f.star || f.made >= 2; }
+  function favList() {
+    return S.recipes.filter(isFav).sort(function (a, b) {
+      var fa = favOf(a.id), fb = favOf(b.id);
+      if (fa.star !== fb.star) return fa.star ? -1 : 1;
+      return fb.made - fa.made || (fb.last > fa.last ? 1 : fb.last < fa.last ? -1 : 0);
+    });
+  }
+  function writeFav(id, f) {
+    var next = {}; Object.keys(S.fav).forEach(function (k) { next[k] = S.fav[k]; });
+    if (f.star || f.made) next[id] = f; else delete next[id];
+    S.fav = next;
+    return db.doc("meta/favorites").set({ ids: next, updatedAt: Date.now() });
+  }
+  function toggleStar(id) {
+    if (!writable()) return;
+    var f = favOf(id), nf = { star: !f.star, made: f.made, last: f.last };
+    writeFav(id, nf).catch(function (e) { toast(errorText(e)); });
+    renderDetail(); render();
+    var b = $("rd-fav"); if (b) b.focus();
+    toast(nf.star ? "「よく作る」に入れました" : "「よく作る」から外しました");
+  }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function mdText(ds) { var p = ds.split("-"); return Number(p[1]) + "月" + Number(p[2]) + "日"; }
+
   function wideHTML(r) {
     var m = minsLabel(r);
     return '<button type="button" class="o-wide" data-open="' + esc(r.id) + '"><span class="o-wimg">' + photoHTML(r) +
@@ -1970,6 +2084,8 @@ import { firebaseConfig } from "./config.js";
       '<button type="button" class="o-pill" data-go="menus">献立</button><button type="button" class="o-pill" data-go="all">レシピ</button>' +
       '<button type="button" class="o-pill" data-view="tips">コツ</button><button type="button" class="o-pill" data-go="quick">10分</button></div>';
     html += heroHTML();
+    var favs = favList();
+    if (favs.length) html += rowHTML("fav", "よく作る", favs.slice(0, 12).map(posterHTML).join(""), "fav");
     var today = todayMenu();
     if (S.menus.length > 1) {
       var start = today ? S.menus.indexOf(today) + 1 : 0, ms = [];
@@ -2014,6 +2130,7 @@ import { firebaseConfig } from "./config.js";
       if (S.sTag === "quick" && !isQuick(r)) return false;
       if (S.sTag === "keep" && !isKeep(r)) return false;
       if (S.sTag === "frozen" && !r.frozenOk) return false;
+      if (S.sTag === "fav" && !isFav(r)) return false;
       if (!q) return true;
       var hay = [r.title, r.kind, r.tips].concat(r.ingredients.map(function (i) { return i.n; }), r.steps).join("\n");
       return norm(hay).indexOf(q) >= 0;
@@ -2024,6 +2141,71 @@ import { firebaseConfig } from "./config.js";
       return (b.createdAt || 0) - (a.createdAt || 0);
     });
     return list;
+  }
+  // 冷蔵庫にあるもので探す（OUCHI v13）。言葉の言いかえ（NOT は、含んでいたら当てない言葉）
+  var FRIDGE = [
+    ["鶏もも肉", ["鶏もも"]], ["鶏むね肉", ["鶏むね", "鶏胸"]], ["手羽元", ["手羽元"]], ["豚こま", ["豚こま", "豚小間"]], ["豚バラ", ["豚バラ"]],
+    ["ひき肉", ["ひき肉", "挽き肉", "挽肉"]], ["牛肉", ["牛肉", "牛こま", "牛バラ", "牛切り落とし", "牛薄切り", "牛ロース"]], ["ベーコン", ["ベーコン"]], ["ウインナー", ["ウインナー", "ソーセージ"]],
+    ["鮭", ["鮭", "さけ", "サーモン"]], ["さば", ["さば", "鯖"]], ["ぶり", ["ぶり", "鰤"]], ["ツナ缶", ["ツナ"]], ["ちくわ", ["ちくわ"]],
+    ["卵", ["卵", "たまご", "玉子"]], ["豆腐", ["豆腐"]], ["厚揚げ", ["厚揚げ"]], ["油揚げ", ["油揚げ", "お揚げ"]],
+    ["キャベツ", ["キャベツ"]], ["白菜", ["白菜"]], ["大根", ["大根"]], ["玉ねぎ", ["玉ねぎ", "玉葱"]], ["にんじん", ["にんじん", "人参"]],
+    ["じゃがいも", ["じゃがいも"]], ["ほうれん草", ["ほうれん草"]], ["小松菜", ["小松菜"]], ["ブロッコリー", ["ブロッコリー"]], ["もやし", ["もやし"]],
+    ["きのこ", ["しめじ", "えのき", "まいたけ", "舞茸", "しいたけ", "椎茸", "エリンギ", "マッシュルーム", "きのこ"]], ["ねぎ", ["ねぎ", "葱"], ["玉ねぎ", "玉葱"]],
+    ["ごぼう", ["ごぼう"]], ["かぼちゃ", ["かぼちゃ"]], ["わかめ", ["わかめ"]]
+  ];
+  var SEASON = ["塩", "食塩", "こしょう", "胡椒", "塩こしょう", "黒こしょう", "粗びき黒こしょう", "砂糖", "きび砂糖", "しょうゆ", "醤油", "うすくちしょうゆ", "みそ", "味噌", "合わせみそ",
+    "酒", "料理酒", "みりん", "酢", "米酢", "油", "サラダ油", "ごま油", "オリーブオイル", "オリーブ油", "米油", "水", "お湯", "湯", "熱湯", "片栗粉", "小麦粉", "薄力粉", "米粉",
+    "マヨネーズ", "ケチャップ", "トマトケチャップ", "めんつゆ", "白だし", "だし", "だし汁", "顆粒だし", "和風だしの素", "ほんだし", "鶏がらスープの素", "中華スープの素", "コンソメ", "顆粒コンソメ",
+    "バター", "ポン酢", "味ぽん", "オイスターソース", "ウスターソース", "中濃ソース", "カンタン酢", "はちみつ", "いりごま", "白いりごま", "すりごま", "白すりごま", "ごま",
+    "おろしにんにく", "おろししょうが", "にんにく", "しょうが", "生姜", "ご飯", "白いご飯", "ごはん", "温かいご飯", "かつお節", "削り節", "うま味調味料"].map(norm);
+  function ingKey(n) { return norm(String(n || "").replace(/[（(][^）)]*[）)]/g, "").replace(/\s+/g, "")); }
+  function isSeason(i) { return SEASON.indexOf(ingKey(i.n)) >= 0 || /^(少々|適量|適宜|ひとつまみ|好みで|お好みで)/.test(String(i.a || "").trim()); }
+  function fridgeRule(item) {
+    for (var k = 0; k < FRIDGE.length; k++) if (FRIDGE[k][0] === item) return { on: FRIDGE[k][1].map(norm), not: (FRIDGE[k][2] || []).map(norm) };
+    return { on: [norm(item)], not: [] };
+  }
+  function ingHas(i, rule) {
+    var n = norm(i.n);
+    return rule.on.some(function (w) { return n.indexOf(w) >= 0; }) && !rule.not.some(function (w) { return n.indexOf(w) >= 0; });
+  }
+  function fridgeHit(r) {
+    var rules = S.fridge.map(function (x) { return { name: x, rule: fridgeRule(x) }; });
+    var have = [], need = 0;
+    rules.forEach(function (x) { if (r.ingredients.some(function (i) { return ingHas(i, x.rule); })) have.push(x.name); });
+    r.ingredients.forEach(function (i) {
+      if (WATER.test(i.n.trim()) || isSeason(i)) return;
+      if (!rules.some(function (x) { return ingHas(i, x.rule); })) need++;
+    });
+    return { have: have, need: need };
+  }
+  function fridgeChoices() {
+    var out = FRIDGE.map(function (f) { var rule = fridgeRule(f[0]); return { name: f[0], n: S.recipes.filter(function (r) { return r.ingredients.some(function (i) { return ingHas(i, rule); }); }).length }; })
+      .filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; }).map(function (x) { return x.name; });
+    S.fridge.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+    return out;
+  }
+  function saveFridge() { try { localStorage.setItem("ouchi-fridge", JSON.stringify(S.fridge)); } catch (e) { /* この端末では覚えられない */ } }
+  function toggleFridge(name) {
+    var i = S.fridge.indexOf(name);
+    if (i >= 0) S.fridge.splice(i, 1); else if (S.fridge.length < 12) S.fridge.push(name); else { toast("選べるのは12こまでです"); return; }
+    saveFridge(); renderSearchParts(); refocus("data-fr", name);
+  }
+  function fridgeHTML(menuMode) {
+    if (menuMode) return "";
+    var sel = S.fridge;
+    if (!S.fridgeOpen) {
+      return '<button type="button" class="o-ghost o-fbtn" id="fr-open" aria-expanded="false" aria-controls="fr-panel"><span>冷蔵庫にあるもので探す</span>' +
+        (sel.length ? "<small>" + esc(sel.join("、")) + "</small>" : "") + "</button>";
+    }
+    return '<section class="o-fridge" id="fr-panel" aria-label="冷蔵庫にあるもの"><h3>冷蔵庫にあるもの<button type="button" class="o-ghost" id="fr-close" aria-expanded="true">とじる</button></h3>' +
+      "<p>押して選ぶか、下の欄に書いて足してください。選んだものを多く使うレシピから並べます。この端末で覚えます。</p>" +
+      '<div class="o-chips" role="group" aria-label="冷蔵庫にあるもの">' + fridgeChoices().map(function (x) { return chipHTML("data-fr", x, x, sel.indexOf(x) >= 0); }).join("") + "</div>" +
+      '<form class="o-frow" id="fr-form" novalidate><input id="fr-new" maxlength="20" placeholder="ほかのもの（例：なす）" autocomplete="off" aria-label="冷蔵庫にあるものを足す" enterkeyhint="done"><button type="submit" class="o-ok">足す</button></form>' +
+      (sel.length ? '<div class="o-ftools"><button type="button" class="o-ghost" id="fr-clear">全部はずす</button></div>' : "") + "</section>";
+  }
+  function fridgeCellHTML(r, hit) {
+    return gridCellHTML(r).replace(/<\/button>$/, '<span class="o-gm">あるもの：' + esc(hit.have.join("、")) + '</span><span class="o-gk">' +
+      (hit.need ? "ほかに要る材料 " + hit.need + "つ" : "ほかの材料は調味料だけ") + "</span></button>");
   }
   function searchMenus() {
     var q = norm(S.rq.trim());
@@ -2047,12 +2229,13 @@ import { firebaseConfig } from "./config.js";
     var pool = menuMode ? S.menus.map(mainOf) : S.recipes.filter(function (r) { return S.sKind === ALL || r.kind === S.sKind; }).map(meatOf);
     var mains = MEATS.filter(function (k) { return pool.indexOf(k) >= 0 || S.sMain === k; });
     var row2 = mains.map(function (k) { return chipHTML("data-smain", k, k, S.sMain === k, null, MAIN_COLOR[k]); }).join("");
-    var row3 = menuMode ? "" : [["quick", "10分以内"], ["keep", "作り置き"], ["frozen", "冷凍のまま"]].map(function (t) {
+    var row3 = menuMode ? "" : [["fav", "よく作る"], ["quick", "10分以内"], ["keep", "作り置き"], ["frozen", "冷凍のまま"]].filter(function (t) { return t[0] !== "fav" || S.sTag === "fav" || S.recipes.some(isFav); }).map(function (t) {
       return chipHTML("data-stag", t[0], t[1], S.sTag === t[0]);
     }).join("");
     $("s-chips").innerHTML = '<div class="o-chips" role="group" aria-label="種類で絞る">' + row1 + "</div>" +
       (row2 ? '<div class="o-chips" role="group" aria-label="主な食材で絞る">' + row2 + "</div>" : "") +
       (row3 ? '<div class="o-chips" role="group" aria-label="作りかたで絞る">' + row3 + "</div>" : "");
+    $("s-fridge").innerHTML = fridgeHTML(menuMode);
     var box = $("s-results");
     if (!S.recipes.length && !S.menus.length) {
       if (!S.rLoaded) { box.innerHTML = S.slow ? "" : blankHTML("読み込み中", "レシピを取り出しています。"); return; }
@@ -2060,7 +2243,7 @@ import { firebaseConfig } from "./config.js";
       box.innerHTML = blankHTML("まだレシピがありません", "右上の「＋ レシピ」から書けます。");
       return;
     }
-    var label = [S.sKind === ALL ? "すべて" : S.sKind, S.sMain, S.sTag === "quick" ? "10分以内" : S.sTag === "keep" ? "作り置き" : S.sTag === "frozen" ? "冷凍のまま" : ""]
+    var label = [S.sKind === ALL ? "すべて" : S.sKind, S.sMain, S.sTag === "quick" ? "10分以内" : S.sTag === "keep" ? "作り置き" : S.sTag === "frozen" ? "冷凍のまま" : S.sTag === "fav" ? "よく作る" : ""]
       .filter(Boolean).join("・");
     if (menuMode) {
       var ms = searchMenus();
@@ -2071,6 +2254,14 @@ import { firebaseConfig } from "./config.js";
       return;
     }
     var rl = searchRecipes();
+    if (S.fridge.length) {
+      var hits = rl.map(function (r) { return { r: r, h: fridgeHit(r) }; }).filter(function (x) { return x.h.have.length; })
+        .sort(function (a, b) { return b.h.have.length - a.h.have.length || a.h.need - b.h.need; });
+      box.innerHTML = '<div class="o-rhead"><h2>冷蔵庫にあるもので作れる</h2><small>' + hits.length + "品</small></div>" +
+        (hits.length ? '<div class="o-grid">' + hits.map(function (x) { return fridgeCellHTML(x.r, x.h); }).join("") + "</div>"
+          : blankHTML("当てはまるレシピがありません", "選んだものを使うレシピは見つかりませんでした。種類や食材のボタンを外すと見つかることがあります。"));
+      return;
+    }
     box.innerHTML = '<div class="o-rhead"><h2>' + esc(label) + "</h2><small>" + rl.length + "品</small></div>" +
       (rl.length ? '<div class="o-grid">' + rl.map(gridCellHTML).join("") + "</div>"
         : S.rq.trim() ? blankHTML("見つかりませんでした", "「" + S.rq.trim() + "」が入ったレシピはありません。材料の名前でも探せます。")
@@ -2146,6 +2337,7 @@ import { firebaseConfig } from "./config.js";
     var w = writable(), left = shopLeft();
     $("shop-n").textContent = left ? left + "品" : "";
     $("shop-form").hidden = !w;
+    $("week-row").hidden = !(w && S.menus.some(function (m) { return menuRecipes(m).length; }));
     var box = $("shop-body");
     if (!S.shop.length) {
       if (!S.sLoaded) { box.innerHTML = S.slow ? "" : blankHTML("読み込み中", "買い物リストを取り出しています。"); return; }
@@ -2170,13 +2362,13 @@ import { firebaseConfig } from "./config.js";
     search: '<div class="o-top"><h1>さがす</h1><div class="o-top-r" id="s-adds"><button type="button" class="o-add" data-new="recipe">' + IC.plus + 'レシピ</button>' +
       '<button type="button" class="o-add" data-new="menu">' + IC.plus + '献立</button></div></div>' +
       '<label class="o-sbox" for="rq">' + IC.search + '<span class="sr">さがす</span><input id="rq" type="search" placeholder="料理の名前・材料で探す" autocomplete="off" enterkeyhint="search"></label>' +
-      '<div id="s-chips"></div><div id="s-results"></div>',
+      '<div id="s-fridge"></div><div id="s-chips"></div><div id="s-results"></div>',
     tips: '<div class="o-top"><h1>コツ</h1><div class="o-top-r" id="t-adds"><button type="button" class="o-add" data-new="note">' + IC.plus + '書く</button></div></div>' +
       '<label class="o-sbox" for="tq">' + IC.search + '<span class="sr">コツを探す</span><input id="tq" type="search" placeholder="コツを探す（例：タオル、ごはん）" autocomplete="off" enterkeyhint="search"></label>' +
       '<div id="t-chips"></div><div id="t-body"></div>',
     shop: '<div class="o-top"><h1>買い物<small id="shop-n"></small></h1><button type="button" class="o-ghost" data-go="menus">献立から選ぶ</button></div>' +
       '<form class="o-addrow" id="shop-form" novalidate><input id="shop-new" maxlength="60" placeholder="買うものを追加（例：牛乳）" autocomplete="off" aria-label="買うもの" enterkeyhint="done">' +
-      '<button type="submit" class="o-ok">追加</button></form><div id="shop-body"></div>'
+      '<button type="submit" class="o-ok">追加</button></form><div class="o-wkrow" id="week-row" hidden><button type="button" class="o-ghost" id="week-open">献立1週間分の材料をまとめる</button></div><div id="shop-body"></div>'
   };
   var builtView = null;
   function renderView() {
@@ -2274,6 +2466,7 @@ import { firebaseConfig } from "./config.js";
     if (where === "menus") S.sKind = "献立";
     else if (where === "quick") S.sTag = "quick";
     else if (where === "keep") S.sTag = "keep";
+    else if (where === "fav") S.sTag = "fav";
     else if (where.indexOf("main:") === 0) { S.sKind = "主菜"; S.sMain = where.slice(5); }
     else if (where.indexOf("kind:") === 0) S.sKind = where.slice(5);
     if (S.view === "search") { $("rq").value = ""; render(); window.scrollTo(0, 0); }
@@ -2294,13 +2487,13 @@ import { firebaseConfig } from "./config.js";
   /* ---------- Sheets ---------- */
   function openSheet(id) {
     if ($("scrim").hidden) lastFocus = document.activeElement;
-    ["editor", "catsheet", "rdetail", "mdetail", "reditor", "setsheet", "meditor", "shopsheet"].forEach(function (s) { $(s).hidden = s !== id; });
+    ["editor", "catsheet", "rdetail", "mdetail", "reditor", "setsheet", "meditor", "shopsheet", "weeksheet"].forEach(function (s) { $(s).hidden = s !== id; });
     $("scrim").hidden = false;
     $(id).scrollTop = 0;
     document.body.classList.add("locked");
   }
   function closeSheets() {
-    ["editor", "catsheet", "rdetail", "mdetail", "reditor", "setsheet", "meditor", "shopsheet"].forEach(function (s) { $(s).hidden = true; });
+    ["editor", "catsheet", "rdetail", "mdetail", "reditor", "setsheet", "meditor", "shopsheet", "weeksheet"].forEach(function (s) { $(s).hidden = true; });
     $("scrim").hidden = true;
     $("confirm").hidden = true;
     $("r-confirm").hidden = true;
@@ -2308,6 +2501,7 @@ import { firebaseConfig } from "./config.js";
     S.openRecipeId = null;
     S.openMenuId = null;
     S.recipeFromMenu = null;
+    if (S.cook) { S.cook = null; wakeOff(); WL.ok = null; $("cook").hidden = true; $("ck-body").innerHTML = ""; }
     document.body.classList.remove("locked");
     setTimeout(reloadIfNewVersion, 1500); // 新しい版が届いていて、シートを開いていたあいだ待っていた分
     if (lastFocus && typeof lastFocus.focus === "function" && document.body.contains(lastFocus)) {
@@ -2602,10 +2796,13 @@ import { firebaseConfig } from "./config.js";
         '<h2 class="o-dt" id="rd-title">' + esc(shortTitle(r.title)) + "</h2>" + (sub ? '<p class="o-ds">' + esc(sub) + "</p>" : "") +
         '<p class="o-dmeta">' + [r.servings, r.minutes].filter(Boolean).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</p>" +
         (p && p.sub ? '<p class="o-credit">写真はイメージです（同じ料理の別のレシピ' + (p.page ? '：<a href="' + esc(p.page) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(p.page)) + "</a>" : "") + "）</p>" : "") +
-        (canWrite && r.ingredients.length ? '<div class="o-dbtn"><button type="button" class="o-btn o-b1" id="rd-shop">' + IC.plus + "材料を買い物リストへ</button></div>" : "") +
+        (favOf(r.id).made ? '<p class="o-made">作った回数 ' + favOf(r.id).made + "回" + (favOf(r.id).last ? "（最後は" + esc(mdText(favOf(r.id).last)) + "）" : "") + "</p>" : "") +
+        (r.steps.length ? '<div class="o-dbtn"><button type="button" class="o-btn o-b1" id="rd-cook">' + IC.play + "作りながら見る</button></div>" : "") +
+        (canWrite && r.ingredients.length ? '<div class="o-dbtn"><button type="button" class="o-btn ' + (r.steps.length ? "o-b2" : "o-b1") + '" id="rd-shop">' + IC.plus + "材料を買い物リストへ</button></div>" : "") +
         '<div class="o-acts">' +
           (src0 ? '<a href="' + esc(src0) + '" target="_blank" rel="noopener noreferrer">' + IC.out + esc(hostOf(src0).replace(/^oceans-nadia\.com$/, "Nadia")) + " で見る</a>" : "") +
           '<button type="button" id="rd-copy">' + IC.copy + "コピー</button>" +
+          (canWrite ? '<button type="button" id="rd-fav" aria-pressed="' + favOf(r.id).star + '">' + STAR(favOf(r.id).star) + "よく作る</button>" : "") +
           (canWrite ? '<button type="button" id="rd-edit">' + IC.pen + "直す</button>" : "") + "</div>" +
         '<nav class="o-dtabs" aria-label="このページの中">' +
           (r.ingredients.length ? '<button type="button" data-jump="rd-ing" aria-current="true">材料</button>' : "") +
@@ -2616,6 +2813,83 @@ import { firebaseConfig } from "./config.js";
         (r.tips ? '<h3 class="o-sec" id="rd-tips">コツ・メモ</h3><div class="o-tips">' + esc(r.tips) + "</div>" : "") +
         (srcs ? '<h3 class="o-sec">出典</h3><ul class="srcs">' + srcs + "</ul>" : "") +
       "</div>";
+  }
+
+  /* ---------- 作りながら見る（OUCHI v13） ---------- */
+  var WL = { lock: null, ok: null };
+  function wakeText() {
+    if (WL.ok === true) return "画面が消えないようにしています。";
+    if (WL.ok === false) return "この端末では、画面が消えないようにできませんでした。iPhone なら 設定 › 画面表示と明るさ › 自動ロック を長めにしておくと安心です。";
+    return "";
+  }
+  function wakeOn() {
+    if (!S.cook || WL.lock) return;
+    if (!navigator.wakeLock || !navigator.wakeLock.request) { WL.ok = false; renderWake(); return; }
+    navigator.wakeLock.request("screen").then(function (l) {
+      if (!S.cook) { try { l.release(); } catch (e) { /* ignore */ } return; }
+      WL.lock = l; WL.ok = true; renderWake();
+      l.addEventListener("release", function () { if (WL.lock === l) WL.lock = null; });
+    }).catch(function () { WL.ok = false; renderWake(); });
+  }
+  function wakeOff() { var l = WL.lock; WL.lock = null; if (l) { try { l.release(); } catch (e) { /* ignore */ } } }
+  function renderWake() { var el = $("ck-wake"); if (el) el.textContent = wakeText(); }
+  function openCook(id) {
+    var r = findBy(S.recipes, id);
+    if (!r || !r.steps.length) return;
+    S.cook = { id: id, i: 0, made: false, ingOpen: false };
+    $("cook").hidden = false;
+    renderCook();
+    wakeOn();
+    var n = $("ck-next"); if (n) n.focus();
+  }
+  function closeCook() {
+    if (!S.cook) return;
+    S.cook = null;
+    wakeOff(); WL.ok = null;
+    $("cook").hidden = true;
+    $("ck-body").innerHTML = "";
+    var b = $("rd-cook"); if (b) b.focus();
+  }
+  function cookGo(d) {
+    var c = S.cook, r = c && findBy(S.recipes, c.id);
+    if (!r) return;
+    var ni = Math.max(0, Math.min(r.steps.length, c.i + d));
+    if (ni === c.i) return;
+    c.i = ni;
+    renderCook();
+    var b = $(d > 0 && ni < r.steps.length ? "ck-next" : d < 0 ? (ni > 0 ? "ck-prev" : "ck-next") : "ck-again");
+    if (b) b.focus();
+  }
+  function renderCook() {
+    var c = S.cook, r = c && findBy(S.recipes, c.id);
+    if (!r) { closeCook(); return; }
+    var n = r.steps.length, done = c.i >= n, f = scaleOf(r);
+    var ings = r.ingredients.map(function (i) { return "<li><span>" + esc(i.n) + "</span><b>" + esc(scaleAmount(i.a, f)) + "</b></li>"; }).join("");
+    var fav = favOf(r.id);
+    var main = done
+      ? '<div class="ck-done"><h3>できあがり</h3>' + (r.tips ? '<p class="ck-tips">' + esc(r.tips) + "</p>" : "") +
+        (writable() ? (c.made ? '<p class="ck-made" role="status">作った回数を記録しました（' + fav.made + "回目）</p>"
+          : '<button type="button" class="o-btn o-b1" id="ck-made">作った（回数を記録する）</button>') : "") +
+        '<button type="button" class="o-btn o-b2" id="ck-again">はじめから</button></div>'
+      : '<p class="ck-step">' + esc(r.steps[c.i]) + "</p>";
+    $("ck-body").innerHTML =
+      '<div class="ck-top"><div class="ck-tt"><h2 id="ck-title">' + esc(shortTitle(r.title)) + '</h2><p class="ck-n">' + (done ? "できあがり" : "手順 " + (c.i + 1) + " / " + n) + "</p></div>" +
+        '<button type="button" class="ck-close" id="ck-close">閉じる</button></div>' +
+      '<div class="ck-bar" aria-hidden="true"><span style="width:' + Math.round((Math.min(c.i + 1, n) / n) * 100) + '%"></span></div>' +
+      '<div class="ck-main" id="ck-main" aria-live="polite">' + main + "</div>" +
+      (ings ? '<details class="ck-ings" id="ck-ings"' + (c.ingOpen ? " open" : "") + "><summary>材料（" + esc(scaleLabel(r, f)) + "）</summary><ul>" + ings + "</ul></details>" : "") +
+      '<p class="ck-wake" id="ck-wake" role="status">' + esc(wakeText()) + "</p>" +
+      '<div class="ck-nav"><button type="button" class="ck-prev" id="ck-prev"' + (c.i === 0 ? " disabled" : "") + ">前へ</button>" +
+        '<button type="button" class="ck-next" id="ck-next"' + (done ? " disabled" : "") + ">" + (c.i === n - 1 ? "できあがり" : done ? "おわり" : "次へ") + "</button></div>";
+  }
+  function cookMade() {
+    var c = S.cook;
+    if (!c || c.made || !writable()) return;
+    var f = favOf(c.id), nf = { star: f.star, made: f.made + 1, last: todayStr() };
+    c.made = true;
+    writeFav(c.id, nf).catch(function (e) { toast(errorText(e)); });
+    renderCook(); renderDetail(); render();
+    var b = $("ck-again"); if (b) b.focus();
   }
 
   /* ---------- 献立のページ ---------- */
@@ -2891,12 +3165,12 @@ import { firebaseConfig } from "./config.js";
   }
 
   /* ---------- Settings: backup and restore ---------- */
-  var BACKUP_PATH = /^((notes|recipes|menus|shopping)\/[\w.~:@+-]{1,120}|meta\/categories|meta\/prices)$/;
+  var BACKUP_PATH = /^((notes|recipes|menus|shopping)\/[\w.~:@+-]{1,120}|meta\/categories|meta\/prices|meta\/favorites)$/;
   var pendingRestore = null;
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function summaryOf(paths) {
-    var c = { notes: 0, recipes: 0, menus: 0, shopping: 0, meta: 0, prices: 0 };
-    paths.forEach(function (p) { var k = p === "meta/prices" ? "prices" : p.split("/")[0]; if (k in c) c[k]++; });
+    var c = { notes: 0, recipes: 0, menus: 0, shopping: 0, meta: 0, prices: 0, fav: 0 };
+    paths.forEach(function (p) { var k = p === "meta/prices" ? "prices" : p === "meta/favorites" ? "fav" : p.split("/")[0]; if (k in c) c[k]++; });
     var parts = [];
     if (c.notes) parts.push("メモ" + c.notes + "枚");
     if (c.recipes) parts.push("レシピ" + c.recipes + "品");
@@ -2904,6 +3178,7 @@ import { firebaseConfig } from "./config.js";
     if (c.shopping) parts.push("買い物リスト" + c.shopping + "品");
     if (c.meta) parts.push("分類の設定");
     if (c.prices) parts.push("値段の目安");
+    if (c.fav) parts.push("よく作るの印");
     return parts.join("・");
   }
   function saveFile(name, text) {
@@ -2941,7 +3216,7 @@ import { firebaseConfig } from "./config.js";
         q.docs.forEach(function (d) { docs[c + "/" + d.id] = d.data(); });
       });
     });
-    ["meta/categories", "meta/prices"].forEach(function (p) {
+    ["meta/categories", "meta/prices", "meta/favorites"].forEach(function (p) {
       jobs.push(db.doc(p).get().then(function (snap) {
         if (snap.exists) docs[p] = snap.data();
       }));
@@ -3137,6 +3412,65 @@ import { firebaseConfig } from "./config.js";
     if (others.length) groups.push({ title: "そのほか", from: m.title, items: others });
     openShopPicker(groups);
   }
+  // 1週間分の材料（OUCHI v13）
+  function weekOrder() {
+    var t = todayMenu(), start = t ? S.menus.indexOf(t) : 0, out = [];
+    for (var i = 0; i < S.menus.length; i++) out.push(S.menus[(start + i) % S.menus.length]);
+    return out;
+  }
+  function dayLabelOf(k) { var d = new Date(); d.setDate(d.getDate() + k); return (d.getMonth() + 1) + "/" + d.getDate() + "（" + "日月火水木金土".charAt(d.getDay()) + "）"; }
+  function openWeek() {
+    if (!writable()) return;
+    S.week = {};
+    weekOrder().slice(0, 7).forEach(function (m) { S.week[m.id] = true; });
+    renderWeek();
+    openSheet("weeksheet");
+  }
+  function renderWeek() {
+    var list = weekOrder(), n = 0;
+    $("week-list").innerHTML = list.map(function (m, k) {
+      var on = !!S.week[m.id]; if (on) n++;
+      return '<li><button type="button" class="wk-item" role="checkbox" aria-checked="' + on + '" data-wk="' + esc(m.id) + '"><span class="box">' + IC.check + "</span>" +
+        '<span class="sw" style="background:' + MAIN_COLOR[mainOf(m)] + '" aria-hidden="true"></span><span class="t">' + esc(m.title) +
+        (k < 7 ? "<small>" + esc(dayLabelOf(k)) + (k === 0 ? "・今日の献立" : "") + "</small>" : "") + "</span></button></li>";
+    }).join("");
+    $("week-go").textContent = n ? n + "こ の献立の材料をまとめる" : "献立を選んでください";
+    $("week-go").disabled = !n;
+  }
+  var AMT_RE = /^約?\s*(\d+(?:\.\d+)?)\s*(g|kg|ml|cc|個|本|枚|切れ|丁|袋|パック|缶|玉|束|株|片|房|尾)$/;
+  function sumAmounts(list) {
+    var units = {}, ok = list.length > 0, total = 0, unit = "";
+    list.forEach(function (a) {
+      var m = AMT_RE.exec(norm(a).trim());
+      if (!m) { ok = false; return; }
+      if (unit && unit !== m[2]) ok = false;
+      unit = m[2]; total += Number(m[1]);
+    });
+    if (ok) return (Math.round(total * 10) / 10) + unit;
+    list.forEach(function (a) { units[a] = (units[a] || 0) + 1; });
+    return Object.keys(units).map(function (a) { return a + (units[a] > 1 ? "×" + units[a] : ""); }).join("＋").slice(0, 60);
+  }
+  function weekGroups() {
+    var picked = weekOrder().filter(function (m) { return S.week[m.id]; });
+    var food = {}, season = {}, order = [], labels = [];
+    picked.forEach(function (m) {
+      m.items.forEach(function (it) {
+        var r = it.id ? findBy(S.recipes, it.id) : null;
+        if (!r) { if (it.label && labels.indexOf(it.label) < 0) labels.push(it.label); return; }
+        r.ingredients.forEach(function (i) {
+          if (WATER.test(i.n.trim())) return;
+          var key = ingKey(i.n), box = isSeason(i) ? season : food;
+          if (!box[key]) { box[key] = { name: i.n.replace(/[（(][A-ZＡ-Ｚ][）)]$/, "").trim(), amounts: [] }; order.push([box, key]); }
+          if (i.a) box[key].amounts.push(i.a);
+        });
+      });
+    });
+    var from = "1週間分の献立（" + dayLabelOf(0).replace(/（.*$/, "") + "〜）";
+    function items(box, on) { return order.filter(function (x) { return x[0] === box; }).map(function (x) { var v = box[x[1]]; return { name: v.name, amount: sumAmounts(v.amounts), on: on }; }); }
+    var g = [{ title: "食材", from: from, items: items(food, true) }, { title: "調味料など（家にあれば外したまま）", from: from, items: items(season, false) }];
+    if (labels.length) g.push({ title: "そのほか", from: from, items: labels.map(function (x) { return { name: x, amount: "", on: false }; }) });
+    return g;
+  }
   function toggleShop(id) {
     var it = findBy(S.shop, id);
     if (!it || !db || !writable()) return;
@@ -3248,6 +3582,11 @@ import { firebaseConfig } from "./config.js";
     if (e.target.closest("#open-cats")) { $("cat-msg").textContent = ""; renderCatSheet(); openSheet("catsheet"); return; }
     if ((t = e.target.closest("[data-cat]"))) { S.filter = t.getAttribute("data-cat"); renderTipsParts(); refocus("data-cat", S.filter); return; }
     if ((t = e.target.closest("[data-sid]"))) { toggleShop(t.getAttribute("data-sid")); return; }
+    if ((t = e.target.closest("[data-fr]"))) { toggleFridge(t.getAttribute("data-fr")); return; }
+    if (e.target.closest("#fr-open")) { S.fridgeOpen = true; renderSearchParts(); var fp = $("fr-close"); if (fp) fp.focus(); return; }
+    if (e.target.closest("#fr-close")) { S.fridgeOpen = false; renderSearchParts(); var fo = $("fr-open"); if (fo) fo.focus(); return; }
+    if (e.target.closest("#fr-clear")) { S.fridge = []; saveFridge(); renderSearchParts(); var fc = $("fr-new"); if (fc) fc.focus(); return; }
+    if (e.target.closest("#week-open")) { openWeek(); return; }
     if (e.target.closest("#shop-clear-done")) { clearShop(true); return; }
     if (e.target.closest("#shop-clear-all")) { clearShop(false); return; }
     var b = e.target.closest("[data-act]");
@@ -3267,7 +3606,15 @@ import { firebaseConfig } from "./config.js";
     if (e.target.id === "rq") { S.rq = e.target.value; renderSearchParts(); }
     else if (e.target.id === "tq") { S.q = e.target.value; renderTipsParts(); }
   });
-  $("app").addEventListener("submit", function (e) { if (e.target.id === "shop-form") addShopManual(e); });
+  $("app").addEventListener("submit", function (e) {
+    if (e.target.id === "shop-form") addShopManual(e);
+    else if (e.target.id === "fr-form") {
+      e.preventDefault();
+      var v = $("fr-new").value.replace(/[、,]/g, " ").trim().split(/\s+/).filter(Boolean);
+      v.forEach(function (x) { x = x.slice(0, 20); if (S.fridge.indexOf(x) < 0 && S.fridge.length < 12) S.fridge.push(x); });
+      saveFridge(); renderSearchParts(); var fi = $("fr-new"); if (fi) fi.focus();
+    }
+  });
   // 写真：読めたら出す。読めなかったら、その写真はあきらめて皿の絵にする
   document.addEventListener("load", function (e) {
     var t = e.target;
@@ -3342,6 +3689,8 @@ import { firebaseConfig } from "./config.js";
       if (sr) openShopPicker([recipeGroup(sr, true, scaleOf(sr))]);
       return;
     }
+    if (e.target.closest("#rd-cook")) { openCook(S.openRecipeId); return; }
+    if (e.target.closest("#rd-fav")) { toggleStar(S.openRecipeId); return; }
     if (e.target.closest("#rd-copy")) {
       var r = findBy(S.recipes, S.openRecipeId);
       if (r) copyText(recipeText(r, scaleOf(r)));
@@ -3431,6 +3780,39 @@ import { firebaseConfig } from "./config.js";
     renderPicker();
   });
   $("shop-pick-save").addEventListener("click", savePicker);
+  $("week-list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-wk]");
+    if (!b) return;
+    var id = b.getAttribute("data-wk");
+    if (S.week[id]) delete S.week[id]; else S.week[id] = true;
+    renderWeek();
+    var nb = document.querySelector('#week-list [data-wk="' + cssEsc(id) + '"]'); if (nb) nb.focus();
+  });
+  $("week-go").addEventListener("click", function () { openShopPicker(weekGroups()); });
+  // 作りながら見る
+  $("cook").addEventListener("click", function (e) {
+    if (!WL.lock) wakeOn();
+    if (e.target.closest("#ck-close")) { closeCook(); return; }
+    if (e.target.closest("#ck-next")) { cookGo(1); return; }
+    if (e.target.closest("#ck-prev")) { cookGo(-1); return; }
+    if (e.target.closest("#ck-made")) { cookMade(); return; }
+    if (e.target.closest("#ck-again")) { S.cook.i = 0; renderCook(); var nx = $("ck-next"); if (nx) nx.focus(); return; }
+  });
+  $("cook").addEventListener("toggle", function (e) { if (S.cook && e.target.id === "ck-ings") S.cook.ingOpen = e.target.open; }, true);
+  var ckTouch = null;
+  $("cook").addEventListener("touchstart", function (e) { if (e.touches.length === 1 && e.target.closest("#ck-main")) ckTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; else ckTouch = null; }, { passive: true });
+  $("cook").addEventListener("touchend", function (e) {
+    if (!ckTouch || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - ckTouch.x, dy = e.changedTouches[0].clientY - ckTouch.y; ckTouch = null;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 50) cookGo(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  window.addEventListener("keydown", function (e) {
+    if (!S.cook) return;
+    if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); closeCook(); }
+    else if (e.key === "ArrowRight" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); cookGo(1); }
+    else if (e.key === "ArrowLeft" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); cookGo(-1); }
+  }, true);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && S.cook && !WL.lock) wakeOn(); });
   $("logout").addEventListener("click", logout);
 
   $("mform").addEventListener("submit", saveMenu);
@@ -3560,6 +3942,12 @@ import { firebaseConfig } from "./config.js";
       S.prices = cleanPrices(s.exists ? s.data() : null);
       render();
     }, function () { /* no price guide */ });
+
+    db.doc("meta/favorites").onSnapshot(function (s) {
+      S.fav = cleanFav(s.exists ? s.data() : null);
+      render();
+      if (S.openRecipeId && !$("rdetail").hidden) renderDetail();
+    }, function () { /* よく作るの印はなくても動く */ });
 
     db.doc("meta/categories").onSnapshot(function (s) {
       var v = s.exists ? s.data() : null;
